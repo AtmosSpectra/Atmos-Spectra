@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Atmos Spectra</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- PWA / Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1220">
+
+  <!-- Apple PWA support -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+</head>
+
+<body>
+  <header class="app-header">
+    <h1>Atmos Spectra</h1>
+    <input id="locationInput" type="text" placeholder="Search location…" />
+  </header>
+
+  <main>
+    <!-- NEXT HOUR -->
+    <section class="card">
+      <h2>Next hour</h2>
+      <div class="temp-big" id="currentTemp">--°C</div>
+      <div class="condition" id="currentCondition">--</div>
+
+      <div class="details-row">
+        <div class="mini-box">🌡️ Feels <strong id="feelsLike">--°</strong></div>
+        <div class="mini-box">🌧️ Rain <strong id="rainChance">--%</strong></div>
+        <div class="mini-box">🧭 Gust <strong id="windGust">-- mph</strong></div>
+      </div>
+    </section>
+
+    <!-- 7 DAY -->
+    <section class="card">
+      <h2>7-Day Forecast</h2>
+      <div id="dailyForecast" class="daily-forecast"></div>
+    </section>
+
+    <!-- HOURLY -->
+    <section class="card">
+      <h2>Hourly Forecast</h2>
+      <div id="hourlyForecast" class="hourly-scroll"></div>
+    </section>
+
+    <!-- TODAY DETAILS -->
+    <section class="card">
+      <h2>Today</h2>
+      <div class="today-grid">
+        <div class="today-card">
+          <h3>Humidity (High / Low)</h3>
+          <p id="humidity">—</p>
+        </div>
+        <div class="today-card">
+          <h3>UV (Max)</h3>
+          <p id="uv">—</p>
+        </div>
+        <div class="today-card">
+          <h3>Visibility (High / Low)</h3>
+          <p id="visibility">—</p>
+        </div>
+        <div class="today-card">
+          <h3>Sunrise / Sunset</h3>
+          <p id="sunTimes">—</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEATHER WARNINGS MAP -->
+    <section class="card">
+      <h2>UK Weather Warnings</h2>
+      <div id="warningMap" style="height: 300px; margin-top: 10px;"></div>
+    </section>
+
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+
+  <!-- PWA Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => console.log('Service Worker registered'))
+        .catch(err => console.error('SW registration failed', err));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #0b1c2d;
+  color: #eaf2ff;
+}
+
+.app-header {
+  padding: 16px;
+  background: #081624;
+}
+
+.app-header h1 {
+  margin: 0 0 10px;
+}
+
+.app-header input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #132a44;
+  color: white;
+}
+
+main {
+  padding: 16px;
+}
+
+.card {
+  background: #132a44;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.temp-big {
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.details-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mini-box {
+  flex: 1;
+  background: #0f2238;
+  padding: 10px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.daily-forecast,
+.hourly-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.day-card,
+.hour-card {
+  min-width: 100px;
+  background: #0f2238;
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.day-card.active {
+  outline: 2px solid #4da3ff;
+}
+
+.today-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.today-card {
+  background: #0f2238;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.next-hour-warning {
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+  color: #856404;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.next-hour-warning div {
+  margin-top: 4px;
+  font-size: 0.9em;
+}
+
+#warningMap {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
